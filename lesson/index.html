@@ -75,7 +75,7 @@
   color-scheme: dark;
   --red:#C1121F; --red-d:#9E0E19; --ink:#111111; --ink-2:#1B1B1B; --ink-3:#262626;
   --paper:#F2F0EB; --paper-2:#E6E3DC; --silver:#A7A9AC; --amber:#FFB703;
-  --mute:#5E5C58; --line-d:rgba(242,240,235,.14); --line-p:rgba(17,17,17,.16);
+  --mute:#5E5C58; --film:#0A0A0A; --card:#FFFFFF; --line-d:rgba(242,240,235,.14); --line-p:rgba(17,17,17,.16);
   --f-d:"Playfair Display",Georgia,"Times New Roman",serif;
   --f-b:"Manrope","Helvetica Neue",Arial,system-ui,sans-serif;
   --gut:18px;
@@ -91,6 +91,11 @@ img,video,iframe{max-width:100%;display:block}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.pap :focus-visible{outline-color:var(--red)}
+::selection{background:var(--amber);color:var(--ink)}
+html{scrollbar-color:var(--red) var(--film);accent-color:var(--red);caret-color:var(--red)}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--amber);color:var(--ink);font-weight:800;padding:12px 18px;border-radius:999px;transition:top .2s}
+.skip:focus{top:8px}
 .ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.14em}
 .wrap{max-width:1140px;margin:0 auto;padding:0 var(--gut);position:relative}
 p{margin:0}
@@ -105,7 +110,7 @@ p{margin:0}
 
 /* type */
 .h1,.h2{font-family:var(--f-d);font-weight:800;line-height:1.02;letter-spacing:-.012em;text-transform:none;margin:0;text-wrap:balance}
-.h1{font-size:clamp(40px,10.4vw,104px)}
+.h1{font-size:clamp(40px,10.4vw,96px)}
 .h2{font-size:clamp(32px,8.2vw,74px)}
 .h1 em,.h2 em{font-style:italic;font-weight:700;color:var(--red)}
 .dark .h2 em,.dark .h1 em{color:var(--amber)}
@@ -130,9 +135,11 @@ p{margin:0}
 .btn.amb{background:var(--amber);border-color:var(--amber);color:var(--ink)}
 .btn.amb:hover{background:var(--paper);border-color:var(--paper)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.say{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;border:0;background:var(--red);color:var(--paper);flex:none;transition:scale .18s,background-color .2s;padding:0}
+.say{position:relative;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;border:0;background:var(--red);color:var(--paper);flex:none;transition:scale .18s,background-color .2s;padding:0}
 .say:hover{scale:1.12;background:var(--red-d)}
 .say svg{width:15px;height:15px}
+.say::after{content:"";position:absolute;inset:-4px;border-radius:50%}
+.pp .exs .say::after{inset:-7px}
 .say.on{background:var(--amber);color:var(--ink);animation:pulse .6s ease infinite alternate}
 @keyframes pulse{to{scale:1.15}}
 .no-tts .say{display:none}
@@ -140,18 +147,18 @@ p{margin:0}
 /* top bar */
 .bar{position:sticky;top:0;z-index:30;background:var(--ink);border-bottom:1px solid var(--line-d)}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:15px;transition:opacity .2s}
+.brand{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:800;font-size:15px;transition:opacity .2s}
 .brand:hover{opacity:.75}
 .brand img{width:32px;height:32px;border-radius:8px;background:var(--paper);padding:3px}
 .brand span{color:var(--silver);font-weight:600}
 .lamp{width:12px;height:12px;border-radius:50%;background:var(--red);display:inline-block;animation:flick 4s steps(1) infinite}
 @keyframes flick{0%,100%{opacity:1}46%{opacity:.35}48%{opacity:1}72%{opacity:.6}74%{opacity:1}}
-.pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line-d);font-weight:700;font-size:14px;transition:background-color .2s,color .2s,border-color .2s}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line-d);font-weight:700;font-size:14px;transition:background-color .2s,color .2s,border-color .2s}
 .pill:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .prog{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0)}
 
 /* film strip */
-.film{background:#0A0A0A;color:var(--paper);position:relative}
+.film{background:var(--film);color:var(--paper);position:relative}
 .film::before,.film::after{content:"";display:block;height:20px;background:var(--sprk-l) repeat-x center/22px 14px;opacity:.9}
 .edge{display:flex;justify-content:space-between;gap:10px;font:700 10.5px/1 var(--f-b);letter-spacing:.14em;color:var(--amber);padding:6px 14px 0}
 
@@ -185,16 +192,16 @@ p{margin:0}
 .w{hyphens:manual;-webkit-hyphens:manual}
 .lab .ru2{font-size:clamp(17px,4.6vw,21px);margin-top:12px;font-weight:600;opacity:.8}
 .slider{padding:18px 16px 4px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
-.slider button{border:0;background:none;padding:8px 2px;font-weight:800;font-size:14px;color:var(--silver);transition:color .2s}
+.slider button{border:0;background:none;padding:0 2px;min-height:44px;font-weight:800;font-size:14px;color:var(--silver);transition:color .2s}
 .slider button:hover,.slider button.on{color:var(--paper)}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;margin:0}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;touch-action:pan-y;background:transparent;margin:0}
 input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--ink-3)}
 input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--ink-3)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--red);border:3px solid var(--paper);transition:scale .2s}
 input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--red);border:3px solid var(--paper)}
 input[type=range]:hover::-webkit-slider-thumb{scale:1.12}
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 16px;justify-content:center}
-.chip{border:1.5px solid var(--line-d);background:transparent;border-radius:999px;min-height:40px;padding:0 15px;font:600 15px/1 var(--f-d);font-style:italic;transition:background-color .2s,color .2s,border-color .2s}
+.chip{border:1.5px solid var(--line-d);background:transparent;border-radius:999px;min-height:44px;padding:0 15px;font:600 15px/1 var(--f-d);font-style:italic;transition:background-color .2s,color .2s,border-color .2s}
 .chip:hover{border-color:var(--paper)}
 .chip.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 
@@ -216,7 +223,7 @@ input[type=range]:hover::-webkit-slider-thumb{scale:1.12}
 .learn{display:grid;gap:10px;margin-top:34px}
 @media (min-width:600px){.learn{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1100px){.learn{grid-template-columns:repeat(4,1fr)}}
-.lc{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line-p);border-radius:6px;padding:18px;transition:translate .25s,border-color .25s}
+.lc{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line-p);border-radius:6px;padding:18px;transition:translate .25s,border-color .25s}
 .lc:hover{translate:0 -3px;border-color:var(--ink)}
 .lc .ic{font-size:24px;color:var(--red);margin-top:2px}
 .lc p{font-weight:600;line-height:1.4}
@@ -242,14 +249,16 @@ input[type=range]:hover::-webkit-slider-thumb{scale:1.12}
 .sheet{display:grid;gap:14px;margin-top:40px}
 @media (min-width:580px){.sheet{grid-template-columns:1fr 1fr}}
 @media (min-width:980px){.sheet{grid-template-columns:repeat(4,1fr)}}
-.ct{border:0;padding:0;text-align:left;border-radius:6px;overflow:hidden;background:#0A0A0A;color:var(--paper);display:flex;flex-direction:column;transition:translate .25s}
+.ct{position:relative;border-radius:6px;overflow:hidden;background:var(--film);color:var(--paper);display:flex;flex-direction:column;transition:translate .25s}
+.ct>.say{position:absolute;right:16px;bottom:18px}
+.ct .print,.pc .print{font:inherit;border:0;width:100%;text-align:left;cursor:pointer}
 .ct:hover{translate:0 -4px}
 .ct::before{content:"";display:block;height:16px;background:var(--sprk-l) repeat-x center/22px 14px;opacity:.55}
 .ct .print{--pb:var(--ink-2);--pf:var(--paper);--pa:var(--amber);flex:1;padding:18px 16px 18px;display:grid;gap:10px;align-content:start}
 .ct .print.neg{--pb:var(--paper);--pf:var(--ink);--pa:var(--red)}
 .ct .pre{font:900 46px/1 var(--f-d);color:var(--pa);transition:color .7s}
 .ct .mean{font-size:14.5px;font-weight:600;opacity:.82;line-height:1.4}
-.ct .ex{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:6px;border-top:1px solid currentColor;padding-top:12px;border-color:rgba(127,127,127,.35)}
+.ct .ex{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:6px;padding-right:54px;border-top:1px solid currentColor;padding-top:12px;border-color:rgba(127,127,127,.35)}
 .ct .w{font-size:clamp(22px,6vw,25px);font-weight:700}
 .ct .tr{font-size:14px;opacity:.8;font-weight:600}
 .sub{font:800 clamp(24px,5.6vw,34px)/1.1 var(--f-d);margin:56px 0 0;text-transform:none}
@@ -281,7 +290,7 @@ input[type=range]:hover::-webkit-slider-thumb{scale:1.12}
 .loslist{display:grid;gap:8px;margin-top:16px}
 @media (min-width:600px){.loslist{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:980px){.loslist{grid-template-columns:repeat(3,1fr)}}
-.li{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line-p);border-radius:6px;padding:12px 14px;transition:border-color .2s,translate .2s}
+.li{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line-p);border-radius:6px;padding:12px 14px;transition:border-color .2s,translate .2s}
 .li:hover{border-color:var(--ink);translate:0 -2px}
 .li .de{font-size:20px}
 .li small{display:block;font-size:14px;color:var(--mute);font-weight:600}
@@ -294,7 +303,7 @@ input[type=range]:hover::-webkit-slider-thumb{scale:1.12}
 /* PAIRS */
 .pairs{display:grid;gap:22px;margin-top:40px}
 @media (min-width:980px){.pairs{grid-template-columns:1fr 1fr}}
-.dip{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#0A0A0A;border-radius:8px;padding:8px}
+.dip{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--film);border-radius:8px;padding:8px}
 .pp{border-radius:4px;padding:18px 14px;display:grid;gap:10px;align-content:start;transition:translate .25s}
 .pp:hover{translate:0 -3px}
 .pp.l{background:var(--paper);color:var(--ink)}
@@ -322,13 +331,13 @@ input[type=range]:hover::-webkit-slider-thumb{scale:1.12}
 .fa{font:800 clamp(19px,5vw,24px)/1.2 var(--f-d);color:var(--amber);opacity:0;translate:-10px 0;transition:opacity .4s,translate .4s}
 .fa.on{opacity:1;translate:0 0}
 .fn{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
-.fqq{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line-d);border-radius:6px;padding:11px 12px;font-weight:700;font-size:15px;line-height:1.3;opacity:.55;transition:opacity .3s,background-color .3s,color .3s,border-color .3s}
+.fqq{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line-d);border-radius:6px;padding:11px 12px;font-weight:700;font-size:15px;line-height:1.3;opacity:.7;transition:opacity .3s,background-color .3s,color .3s,border-color .3s}
 .fqq .ic{font-size:18px;color:var(--amber)}
 .fy{display:flex;align-items:center;gap:8px}
-.fy em{font-style:normal;font-size:12px;font-weight:700;color:var(--silver);opacity:.4;transition:opacity .3s;display:none}
+.fy em{font-style:normal;font-size:12px;font-weight:700;color:var(--silver);opacity:.75;transition:opacity .3s;display:none}
 @media (min-width:600px){.fy em{display:inline-flex;gap:4px;align-items:center}}
 .res{display:inline-grid;place-items:center;min-width:64px;min-height:40px;padding:0 12px;border-radius:999px;background:var(--ink-3);font:800 18px/1 var(--f-d);font-style:italic;transition:background-color .3s,color .3s,scale .3s,rotate .3s}
-.fno{display:flex;align-items:center;gap:8px;height:28px;padding-left:20px;font-size:12px;font-weight:700;color:var(--silver);opacity:.25;transition:opacity .3s}
+.fno{display:flex;align-items:center;gap:8px;height:28px;padding-left:20px;font-size:12px;font-weight:700;color:var(--silver);opacity:.75;transition:opacity .3s}
 .fno::before{content:"";width:2px;height:100%;background:currentColor}
 .fno.on{opacity:1}
 .fn.chk .fqq{opacity:1}
@@ -344,7 +353,7 @@ input[type=range]:hover::-webkit-slider-thumb{scale:1.12}
 /* TRAINER */
 .lab2{margin-top:40px;display:grid;gap:18px}
 @media (min-width:980px){.lab2{grid-template-columns:1.1fr 1fr;align-items:start}}
-.tank{background:#0A0A0A;border-radius:8px;overflow:hidden}
+.tank{background:var(--film);border-radius:8px;overflow:hidden}
 .tank .print{padding:34px 16px 30px;text-align:center;min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;transition:background-color .7s,color .7s,opacity .4s}
 .tank .print.burn{--pb:#FFFFFF;--pf:#CFCCC5}
 .tank .w{font-size:clamp(32px,9.4vw,64px);hyphens:auto}
@@ -371,8 +380,9 @@ input[type=range]:hover::-webkit-slider-thumb{scale:1.12}
 .voc{display:grid;gap:14px;margin-top:40px}
 @media (min-width:600px){.voc{grid-template-columns:1fr 1fr}}
 @media (min-width:980px){.voc{grid-template-columns:repeat(3,1fr)}}
-.pc{background:#fff;padding:10px 10px 0;border-radius:4px;border:1px solid var(--line-p);transition:translate .25s,rotate .25s;cursor:pointer;text-align:left;font:inherit;color:inherit}
-.pc:hover{translate:0 -4px;rotate:-.6deg}
+.pc{background:var(--card);padding:10px 10px 0;border-radius:4px;border:1px solid var(--line-p);transition:translate .25s,border-color .25s}
+.pc:hover{translate:0 -3px;border-color:var(--ink)}
+.pc .print{display:flex;text-align:center}
 .pc .print{border-radius:2px;padding:28px 12px;text-align:center;min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .pc .w{font-size:clamp(28px,7.6vw,36px)}
 .pc .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 4px 14px}
@@ -430,7 +440,7 @@ input[type=range]:hover::-webkit-slider-thumb{scale:1.12}
 /* CHEAT */
 .cheat{display:grid;gap:10px;margin-top:40px}
 @media (min-width:760px){.cheat{grid-template-columns:1fr 1fr}}
-.ch{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;background:#fff;border:1px solid var(--line-p);border-radius:6px;padding:16px 18px;transition:border-color .2s,translate .2s}
+.ch{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;background:var(--card);border:1px solid var(--line-p);border-radius:6px;padding:16px 18px;transition:border-color .2s,translate .2s}
 .ch:hover{border-color:var(--ink);translate:0 -2px}
 .ch .ic{font-size:24px;color:var(--red);grid-row:1/span 2;margin-top:2px}
 .ch b{font:800 22px/1.15 var(--f-d);font-style:italic}
@@ -450,7 +460,7 @@ input[type=range]:hover::-webkit-slider-thumb{scale:1.12}
 .lk small{display:block;font-size:14px;opacity:.75;font-weight:600;margin-top:2px}
 .lk .l{display:flex;gap:14px;align-items:center}
 
-footer{background:#0A0A0A;color:var(--silver);padding:28px 0 40px;font-size:13.5px}
+footer{background:var(--film);color:var(--silver);padding:28px 0 40px;font-size:13.5px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 @media (prefers-reduced-motion:reduce){
@@ -570,6 +580,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 </svg>
 
+<a class="skip" href="#idea">К содержанию</a>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="#top"><img src="../media/logo.webp" alt="" width="30" height="30"><b>stellas</b><span>Негатив · B2</span></a>
@@ -670,20 +681,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h2 class="h2">Приставки встраиваются <em>в ДНК</em> слова</h2>
     <p class="lede rv">Ставишь перед корнем. Бац. Уже антоним. Шесть приставок из гайда. Нажми на кадр, проявится негатив.</p>
     <div class="sheet stg" id="sheet">
-      <button type="button" class="ct"><div class="print"><span class="pre" lang="de">a-</span><span class="mean">не-, как в английском “a-typical”</span><div class="ex"><span><span class="w" lang="de"><span class="px"><span>a</span></span>typisch</span><span class="ru2 tr"><span class="p">типичный</span><span class="n">нетипичный</span></span></span><span class="say" role="button" tabindex="0" data-say="atypisch" aria-label="Озвучить atypisch"><svg><use href="#spk"/></svg></span></div></div></button>
-      <button type="button" class="ct"><div class="print"><span class="pre" lang="de">des-</span><span class="mean">разрушение, лишение</span><div class="ex"><span><span class="w" lang="de"><span class="px"><span>des</span></span>illusioniert</span><span class="ru2 tr"><span class="p">с иллюзиями</span><span class="n">разочарованный</span></span></span><span class="say" role="button" tabindex="0" data-say="desillusioniert" aria-label="Озвучить desillusioniert"><svg><use href="#spk"/></svg></span></div></div></button>
-      <button type="button" class="ct"><div class="print"><span class="pre" lang="de">ir-</span><span class="mean">противоположность</span><div class="ex"><span><span class="w" lang="de"><span class="px"><span>ir</span></span>relevant</span><span class="ru2 tr"><span class="p">существенный</span><span class="n">несущественный, неважный</span></span></span><span class="say" role="button" tabindex="0" data-say="irrelevant" aria-label="Озвучить irrelevant"><svg><use href="#spk"/></svg></span></div></div></button>
-      <button type="button" class="ct"><div class="print"><span class="pre" lang="de">miss-</span><span class="mean">ошибка, неправильность</span><div class="ex"><span><span class="w" lang="de"><span class="px"><span>miss</span></span>verständlich</span><span class="ru2 tr"><span class="p">понятный</span><span class="n">вводящий в заблуждение</span></span></span><span class="say" role="button" tabindex="0" data-say="missverständlich" aria-label="Озвучить missverständlich"><svg><use href="#spk"/></svg></span></div></div></button>
-      <button type="button" class="ct"><div class="print"><span class="pre" lang="de">non-</span><span class="mean">нет, отсутствие</span><div class="ex"><span><span class="w" lang="de"><span class="px"><span>non</span></span>verbal</span><span class="ru2 tr"><span class="p">вербальный</span><span class="n">невербальный</span></span></span><span class="say" role="button" tabindex="0" data-say="nonverbal" aria-label="Озвучить nonverbal"><svg><use href="#spk"/></svg></span></div></div></button>
-      <button type="button" class="ct"><div class="print"><span class="pre" lang="de">un-</span><span class="mean">самый частый антониматор</span><div class="ex"><span><span class="w" lang="de"><span class="px"><span>un</span></span>freundlich</span><span class="ru2 tr"><span class="p">дружелюбный</span><span class="n">недружелюбный</span></span></span><span class="say" role="button" tabindex="0" data-say="unfreundlich" aria-label="Озвучить unfreundlich"><svg><use href="#spk"/></svg></span></div></div></button>
+      <div class="ct"><button type="button" class="print" aria-pressed="false"><span class="pre" lang="de">a-</span><span class="mean">не-, как в английском “a-typical”</span><div class="ex"><span><span class="w" lang="de"><span class="px"><span>a</span></span>typisch</span><span class="ru2 tr"><span class="p">типичный</span><span class="n">нетипичный</span></span></span></div></button><button type="button" class="say" data-say="atypisch" aria-label="Озвучить atypisch"><svg><use href="#spk"/></svg></button></div>
+      <div class="ct"><button type="button" class="print" aria-pressed="false"><span class="pre" lang="de">des-</span><span class="mean">разрушение, лишение</span><div class="ex"><span><span class="w" lang="de"><span class="px"><span>des</span></span>illusioniert</span><span class="ru2 tr"><span class="p">с иллюзиями</span><span class="n">разочарованный</span></span></span></div></button><button type="button" class="say" data-say="desillusioniert" aria-label="Озвучить desillusioniert"><svg><use href="#spk"/></svg></button></div>
+      <div class="ct"><button type="button" class="print" aria-pressed="false"><span class="pre" lang="de">ir-</span><span class="mean">противоположность</span><div class="ex"><span><span class="w" lang="de"><span class="px"><span>ir</span></span>relevant</span><span class="ru2 tr"><span class="p">существенный</span><span class="n">несущественный, неважный</span></span></span></div></button><button type="button" class="say" data-say="irrelevant" aria-label="Озвучить irrelevant"><svg><use href="#spk"/></svg></button></div>
+      <div class="ct"><button type="button" class="print" aria-pressed="false"><span class="pre" lang="de">miss-</span><span class="mean">ошибка, неправильность</span><div class="ex"><span><span class="w" lang="de"><span class="px"><span>miss</span></span>verständlich</span><span class="ru2 tr"><span class="p">понятный</span><span class="n">вводящий в заблуждение</span></span></span></div></button><button type="button" class="say" data-say="missverständlich" aria-label="Озвучить missverständlich"><svg><use href="#spk"/></svg></button></div>
+      <div class="ct"><button type="button" class="print" aria-pressed="false"><span class="pre" lang="de">non-</span><span class="mean">нет, отсутствие</span><div class="ex"><span><span class="w" lang="de"><span class="px"><span>non</span></span>verbal</span><span class="ru2 tr"><span class="p">вербальный</span><span class="n">невербальный</span></span></span></div></button><button type="button" class="say" data-say="nonverbal" aria-label="Озвучить nonverbal"><svg><use href="#spk"/></svg></button></div>
+      <div class="ct"><button type="button" class="print" aria-pressed="false"><span class="pre" lang="de">un-</span><span class="mean">самый частый антониматор</span><div class="ex"><span><span class="w" lang="de"><span class="px"><span>un</span></span>freundlich</span><span class="ru2 tr"><span class="p">дружелюбный</span><span class="n">недружелюбный</span></span></span></div></button><button type="button" class="say" data-say="unfreundlich" aria-label="Озвучить unfreundlich"><svg><use href="#spk"/></svg></button></div>
     </div>
     <h3 class="sub">Плюс родня <em>in- и il-</em></h3>
     <p class="lede rv">В словаре гайда живут <span class="de" lang="de">instabil</span> и <span class="de" lang="de">intolerant</span>. Это та же семья, что <span class="k de" lang="de">ir-</span>. Латинские слова. Перед <b>r</b> будет <span class="k de" lang="de">ir-</span>, перед <b>l</b> будет <span class="k de" lang="de">il-</span>, в остальных случаях <span class="k de" lang="de">in-</span>.</p>
     <div class="sheet stg">
-      <button type="button" class="ct"><div class="print"><span class="pre" lang="de">in-</span><span class="mean">латинское “не”</span><div class="ex"><span><span class="w" lang="de"><span class="px"><span>in</span></span>tolerant</span><span class="ru2 tr"><span class="p">терпимый</span><span class="n">нетерпимый</span></span></span><span class="say" role="button" tabindex="0" data-say="intolerant" aria-label="Озвучить intolerant"><svg><use href="#spk"/></svg></span></div></div></button>
-      <button type="button" class="ct"><div class="print"><span class="pre" lang="de">in-</span><span class="mean">латинское “не”</span><div class="ex"><span><span class="w" lang="de"><span class="px"><span>in</span></span>stabil</span><span class="ru2 tr"><span class="p">стабильный</span><span class="n">нестабильный</span></span></span><span class="say" role="button" tabindex="0" data-say="instabil" aria-label="Озвучить instabil"><svg><use href="#spk"/></svg></span></div></div></button>
-      <button type="button" class="ct"><div class="print"><span class="pre" lang="de">il-</span><span class="mean">in- перед буквой l</span><div class="ex"><span><span class="w" lang="de"><span class="px"><span>il</span></span>legal</span><span class="ru2 tr"><span class="p">законный</span><span class="n">незаконный</span></span></span><span class="say" role="button" tabindex="0" data-say="illegal" aria-label="Озвучить illegal"><svg><use href="#spk"/></svg></span></div></div></button>
-      <button type="button" class="ct"><div class="print"><span class="pre" lang="de">ir-</span><span class="mean">in- перед буквой r</span><div class="ex"><span><span class="w" lang="de"><span class="px"><span>ir</span></span>reparabel</span><span class="ru2 tr"><span class="p">поправимый</span><span class="n">непоправимый</span></span></span><span class="say" role="button" tabindex="0" data-say="irreparabel" aria-label="Озвучить irreparabel"><svg><use href="#spk"/></svg></span></div></div></button>
+      <div class="ct"><button type="button" class="print" aria-pressed="false"><span class="pre" lang="de">in-</span><span class="mean">латинское “не”</span><div class="ex"><span><span class="w" lang="de"><span class="px"><span>in</span></span>tolerant</span><span class="ru2 tr"><span class="p">терпимый</span><span class="n">нетерпимый</span></span></span></div></button><button type="button" class="say" data-say="intolerant" aria-label="Озвучить intolerant"><svg><use href="#spk"/></svg></button></div>
+      <div class="ct"><button type="button" class="print" aria-pressed="false"><span class="pre" lang="de">in-</span><span class="mean">латинское “не”</span><div class="ex"><span><span class="w" lang="de"><span class="px"><span>in</span></span>stabil</span><span class="ru2 tr"><span class="p">стабильный</span><span class="n">нестабильный</span></span></span></div></button><button type="button" class="say" data-say="instabil" aria-label="Озвучить instabil"><svg><use href="#spk"/></svg></button></div>
+      <div class="ct"><button type="button" class="print" aria-pressed="false"><span class="pre" lang="de">il-</span><span class="mean">in- перед буквой l</span><div class="ex"><span><span class="w" lang="de"><span class="px"><span>il</span></span>legal</span><span class="ru2 tr"><span class="p">законный</span><span class="n">незаконный</span></span></span></div></button><button type="button" class="say" data-say="illegal" aria-label="Озвучить illegal"><svg><use href="#spk"/></svg></button></div>
+      <div class="ct"><button type="button" class="print" aria-pressed="false"><span class="pre" lang="de">ir-</span><span class="mean">in- перед буквой r</span><div class="ex"><span><span class="w" lang="de"><span class="px"><span>ir</span></span>reparabel</span><span class="ru2 tr"><span class="p">поправимый</span><span class="n">непоправимый</span></span></span></div></button><button type="button" class="say" data-say="irreparabel" aria-label="Озвучить irreparabel"><svg><use href="#spk"/></svg></button></div>
     </div>
     <div class="trap rv"><svg class="ic"><use href="#i-triangle-alert"/></svg><div><b>Ловушка: двойной негатив</b><p><span class="de" lang="de">Das ist nicht unmöglich.</span> Дословно “это не невозможно”. По смыслу: вполне возможно. Минус на минус. Как два негатива друг на друге, снова позитив.</p></div></div>
   </div>
@@ -731,18 +742,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <p class="lede rv">Пары выглядят как два снимка одного человека. А по смыслу это совсем разные звери.</p>
     <div class="pairs">
       <div class="dip rv">
-        <div class="dip-t" aria-hidden="true"><span>Кадр 7A</span><span>Кадр 7B</span></div>
         <div class="pp l"><svg class="ic big"><use href="#i-clapperboard"/></svg><span class="w" lang="de">uninteressant</span><span class="m">просто неинтересный. Про вещь: фильм, книга, доклад</span><div class="exs"><button type="button" class="say" data-say="Der Film war uninteressant." aria-label="Озвучить"><svg><use href="#spk"/></svg></button><span lang="de">Der Film war uninteressant.</span></div></div>
         <div class="pp r"><svg class="ic big"><use href="#i-user"/></svg><span class="w" lang="de">desinteressiert</span><span class="m">равнодушный, отрешённый. Только про человека</span><div class="exs"><button type="button" class="say" data-say="Sie wirkt desinteressiert." aria-label="Озвучить"><svg><use href="#spk"/></svg></button><span lang="de">Sie wirkt desinteressiert.</span></div></div>
       </div>
       <div class="dip rv">
-        <div class="dip-t" aria-hidden="true"><span>Кадр 8A</span><span>Кадр 8B</span></div>
         <div class="pp l"><svg class="ic big"><use href="#i-circle-slash"/></svg><span class="w" lang="de">hilflos</span><span class="m">беспомощный. Помощи нет, сам не справляешься</span><div class="exs"><button type="button" class="say" data-say="Ohne Hilfe war er hilflos." aria-label="Озвучить"><svg><use href="#spk"/></svg></button><span lang="de">Ohne Hilfe war er hilflos.</span></div></div>
         <div class="pp r"><svg class="ic big"><use href="#i-hand-helping"/></svg><span class="w" lang="de">hilfsbedürftig</span><span class="m">нуждающийся в помощи. Но не обязательно беспомощный</span><div class="exs"><button type="button" class="say" data-say="Viele ältere Menschen sind hilfsbedürftig." aria-label="Озвучить"><svg><use href="#spk"/></svg></button><span lang="de">Viele ältere Menschen sind hilfsbedürftig.</span></div></div>
       </div>
     </div>
     <div class="story rv">
-      <h3><svg class="ic"><use href="#i-clapperboard"/></svg>История. Семинар в&nbsp;8:15</h3>
+      <h3><svg class="ic"><use href="#i-clapperboard"/></svg>Семинар вИстория. Семинар в&nbsp;8:15</h3>nbsp;8:15</h3>
       <p>Клагенфурт. Семинар в 8:15. Препод включает фильм. Фильм про экономику Каринтии. Экономика Каринтии идёт сорок минут.</p>
       <p>Сорок минут ты борешься со сном. Сон выигрывает по очкам.</p>
       <p>Свет включается. Препод спрашивает, <span class="de" lang="de">wie fanden Sie den Film?</span> Говоришь, <span class="de" lang="de">ich war sehr desinteressiert.</span> Препод кивает. Говорит, <span class="de" lang="de">das habe ich gesehen.</span></p>
@@ -785,7 +794,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="tank film rv">
         <div class="edge" aria-hidden="true"><span>Stellas 400</span><span id="tNo">01</span></div>
         <div class="print" id="tPrint" aria-live="polite"><span class="w" lang="de" id="tWord">gerecht</span><span class="need" id="tNeed">Нужно: несправедливый</span></div>
-        <div class="tstat"><span id="tScore">Проявлено: 0</span><span class="dots" id="tDots"></span></div>
+        <div class="tstat"><span id="tScore">Проявлено: 0</span><span class="dots" id="tDots" aria-hidden="true"></span></div>
       </div>
       <div class="ctrl rv">
         <div class="opts" id="tOpts"></div>
@@ -802,12 +811,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h2 class="h2">Подкачай <em>словарный запас</em></h2>
     <p class="lede rv">Топ шесть негативных прилагательных. Впечатлить препода или нативчика хватит. Нажми на снимок, увидишь позитив.</p>
     <div class="voc stg" id="voc">
-      <button type="button" class="pc"><div class="print neg"><span class="w" lang="de"><span class="px"><span>un</span></span>gerecht</span></div><div class="ft"><p>несправедливый<small>позитив: gerecht</small></p><span class="say" role="button" tabindex="0" data-say="ungerecht" aria-label="Озвучить ungerecht"><svg><use href="#spk"/></svg></span></div></button>
-      <button type="button" class="pc"><div class="print neg"><span class="w" lang="de"><span class="px"><span>un</span></span>höflich</span></div><div class="ft"><p>невежливый<small>позитив: höflich</small></p><span class="say" role="button" tabindex="0" data-say="unhöflich" aria-label="Озвучить unhöflich"><svg><use href="#spk"/></svg></span></div></button>
-      <button type="button" class="pc"><div class="print neg"><span class="w" lang="de"><span class="px"><span>in</span></span>stabil</span></div><div class="ft"><p>нестабильный<small>позитив: stabil</small></p><span class="say" role="button" tabindex="0" data-say="instabil" aria-label="Озвучить instabil"><svg><use href="#spk"/></svg></span></div></button>
-      <button type="button" class="pc"><div class="print neg"><span class="w" lang="de"><span class="px"><span>in</span></span>tolerant</span></div><div class="ft"><p>нетерпимый<small>позитив: tolerant</small></p><span class="say" role="button" tabindex="0" data-say="intolerant" aria-label="Озвучить intolerant"><svg><use href="#spk"/></svg></span></div></button>
-      <button type="button" class="pc"><div class="print neg"><span class="w" lang="de"><span class="px"><span>ir</span></span>reparabel</span></div><div class="ft"><p>непоправимый<small>позитив: reparabel</small></p><span class="say" role="button" tabindex="0" data-say="irreparabel" aria-label="Озвучить irreparabel"><svg><use href="#spk"/></svg></span></div></button>
-      <button type="button" class="pc"><div class="print neg"><span class="w" lang="de"><span class="px"><span>un</span></span>glaublich</span></div><div class="ft"><p>невероятный<small>бывает и в хорошем, и в плохом смысле</small></p><span class="say" role="button" tabindex="0" data-say="Das Essen war unglaublich gut." aria-label="Озвучить unglaublich"><svg><use href="#spk"/></svg></span></div></button>
+      <div class="pc"><button type="button" class="print neg" aria-pressed="true"><span class="w" lang="de"><span class="px"><span>un</span></span>gerecht</span></button><div class="ft"><p>несправедливый<small>позитив: gerecht</small></p><button type="button" class="say" data-say="ungerecht" aria-label="Озвучить ungerecht"><svg><use href="#spk"/></svg></button></div></div>
+      <div class="pc"><button type="button" class="print neg" aria-pressed="true"><span class="w" lang="de"><span class="px"><span>un</span></span>höflich</span></button><div class="ft"><p>невежливый<small>позитив: höflich</small></p><button type="button" class="say" data-say="unhöflich" aria-label="Озвучить unhöflich"><svg><use href="#spk"/></svg></button></div></div>
+      <div class="pc"><button type="button" class="print neg" aria-pressed="true"><span class="w" lang="de"><span class="px"><span>in</span></span>stabil</span></button><div class="ft"><p>нестабильный<small>позитив: stabil</small></p><button type="button" class="say" data-say="instabil" aria-label="Озвучить instabil"><svg><use href="#spk"/></svg></button></div></div>
+      <div class="pc"><button type="button" class="print neg" aria-pressed="true"><span class="w" lang="de"><span class="px"><span>in</span></span>tolerant</span></button><div class="ft"><p>нетерпимый<small>позитив: tolerant</small></p><button type="button" class="say" data-say="intolerant" aria-label="Озвучить intolerant"><svg><use href="#spk"/></svg></button></div></div>
+      <div class="pc"><button type="button" class="print neg" aria-pressed="true"><span class="w" lang="de"><span class="px"><span>ir</span></span>reparabel</span></button><div class="ft"><p>непоправимый<small>позитив: reparabel</small></p><button type="button" class="say" data-say="irreparabel" aria-label="Озвучить irreparabel"><svg><use href="#spk"/></svg></button></div></div>
+      <div class="pc"><button type="button" class="print neg" aria-pressed="true"><span class="w" lang="de"><span class="px"><span>un</span></span>glaublich</span></button><div class="ft"><p>невероятный<small>бывает и в хорошем, и в плохом смысле</small></p><button type="button" class="say" data-say="Das Essen war unglaublich gut." aria-label="Озвучить unglaublich"><svg><use href="#spk"/></svg></button></div></div>
     </div>
     <h3 class="sub">Вижн <em>по-простому</em></h3>
     <div class="exp stg">
@@ -925,10 +934,6 @@ function negInit(){
     e.stopPropagation();
     say(b.dataset.say, b.classList.contains('say') ? b : null);
   }, true);
-  document.addEventListener('keydown', function(e){
-    var b = e.target.closest && e.target.closest('span.say[data-say]');
-    if(b && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); e.stopPropagation(); say(b.dataset.say, b); }
-  }, true);
 
   function whenVisible(el, on, off, th){
     if(!el) return;
@@ -971,10 +976,10 @@ function negInit(){
   }
 
   /* ---------- contact sheet + vocab: click to flip ---------- */
-  $$('.ct, .pc').forEach(function(c){
-    c.addEventListener('click', function(){
-      var p = $('.print', c); p.classList.toggle('neg');
-      if(G && !reduce) G.fromTo(c, {rotation:-1.5}, {rotation:0, duration:.6, ease:'elastic.out(1,.4)'});
+  $$('.ct .print, .pc .print').forEach(function(p){
+    p.addEventListener('click', function(){
+      var on = p.classList.toggle('neg'); p.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if(G && !reduce) G.fromTo(p, {scale:.97}, {scale:1, duration:.5, ease:'expo.out'});
     });
   });
 
@@ -1142,12 +1147,12 @@ function negInit(){
     $$('.h2').forEach(function(h){
       var targets = h;
       if(ST){ try{ var sp = new SplitText(h, {type:'words', wordsClass:'wd'}); targets = sp.words; }catch(e){} }
-      G.from(targets, {yPercent:50, rotation:4, transformOrigin:'0% 100%', duration:.8, ease:'back.out(2)', stagger:.045, scrollTrigger:{trigger:h, start:'top 88%', once:true}});
+      G.from(targets, {yPercent:40, duration:.8, ease:'expo.out', stagger:.04, scrollTrigger:{trigger:h, start:'top 88%', once:true}});
     });
-    G.set('.rv', {y:40, rotation:.8});
-    ScrollTrigger.batch('.rv', {start:'top 94%', once:true, onEnter:function(b){ G.to(b, {y:0, rotation:0, duration:.9, ease:'power3.out', stagger:.08}); }});
+    G.set('.rv', {y:32});
+    ScrollTrigger.batch('.rv', {start:'top 94%', once:true, onEnter:function(b){ G.to(b, {y:0, duration:.8, ease:'expo.out', stagger:.08}); }});
     $$('.stg').forEach(function(g){
-      G.from(g.children, {y:30, scale:.94, rotation:function(){ return G.utils.random(-3,3); }, duration:.7, ease:'back.out(1.8)', stagger:.06, scrollTrigger:{trigger:g, start:'top 88%', once:true}});
+      G.from(g.children, {y:24, duration:.7, ease:'expo.out', stagger:.05, scrollTrigger:{trigger:g, start:'top 88%', once:true}});
     });
     G.to('#prog', {scaleX:1, ease:'none', scrollTrigger:{trigger:'main', start:'top top', end:'bottom bottom', scrub:.3}});
     G.fromTo('#rFill', {scaleX:.06}, {scaleX:1, ease:'none', scrollTrigger:{trigger:'#route', start:'top 80%', end:'bottom 30%', scrub:.5}});
